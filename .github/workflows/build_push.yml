@@ -89,12 +89,13 @@ jobs:
         working-directory: ./erlang/${{ env.OTP_VERSION }}-openssl-${{ env.OPENSSL_VERSION }}
 
   build_push_awslc:
-    name: AWS-LC ${{ matrix.awslc }}
+    name: ${{ matrix.variant }} ${{ matrix.awslc }}
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_awslc }}
     strategy:
       fail-fast: false
       matrix:
         awslc: ["v5.15.0"]
+        variant: ["aws-lc", "aws-lc-pqc"]
         platform:
           # Ubuntu 26.04 のイメージが出ていないので
           - runs-on: ubuntu-24.04
@@ -128,6 +129,7 @@ jobs:
     runs-on: ${{ matrix.platform.runs-on }}
     env:
       AWSLC_VERSION: ${{ matrix.awslc }}
+      VARIANT: ${{ matrix.variant }}
     steps:
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
@@ -138,7 +140,7 @@ jobs:
       - name: Check if image exists
         id: check
         run: |
-          IMAGE_TAG="${{ env.REGISTRY }}/shiguredo/erlang:otp-${{ env.OTP_VERSION }}-aws-lc-${{ env.AWSLC_VERSION }}-${{ matrix.platform.os }}-${{ matrix.platform.arch }}"
+          IMAGE_TAG="${{ env.REGISTRY }}/shiguredo/erlang:otp-${{ env.OTP_VERSION }}-${{ env.VARIANT }}-${{ env.AWSLC_VERSION }}-${{ matrix.platform.os }}-${{ matrix.platform.arch }}"
           if docker manifest inspect "$IMAGE_TAG" > /dev/null 2>&1; then
             echo "Image already exists: $IMAGE_TAG"
             echo "exists=true" >> $GITHUB_OUTPUT
@@ -155,4 +157,4 @@ jobs:
       - name: Erlang/OTP Dockerfile Build ${{ matrix.platform.os }}-${{ matrix.platform.arch }}
         if: steps.check.outputs.exists == 'false'
         run: make ${{ matrix.platform.os }}-${{ matrix.platform.arch }}
-        working-directory: ./erlang/${{ env.OTP_VERSION }}-aws-lc-${{ env.AWSLC_VERSION }}
+        working-directory: ./erlang/${{ env.OTP_VERSION }}-${{ env.VARIANT }}-${{ env.AWSLC_VERSION }}

@@ -16,6 +16,7 @@
 ## AWS-LC パッチ
 
 - [AWS-LC](https://github.com/aws/aws-lc) を利用した Erlang/OTP パッケージを提供しています
+- ML-KEM / ML-DSA に対応した耐量子暗号 (PQC) パッケージは `-aws-lc-pqc-` 付きのタグで提供しています
 
 ## 管理ポリシー
 
