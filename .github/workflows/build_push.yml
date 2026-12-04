@@ -27,33 +27,31 @@ jobs:
       fail-fast: false
       matrix:
         platform:
-          # Ubuntu 26.04 のイメージが出ていないので
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-26.04
             arch: x86_64
-          # Ubuntu 26.04 のイメージが出ていないので
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-26.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-24.04
             arch: x86_64
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-24.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-22.04
             arch: x86_64
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-22.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-10.2
             arch: x86_64
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-9.8
             arch: x86_64
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-8.10
             arch: x86_64
     runs-on: ${{ matrix.platform.runs-on }}
@@ -97,33 +95,31 @@ jobs:
         awslc: ["v5.15.0"]
         variant: ["aws-lc", "aws-lc-pqc"]
         platform:
-          # Ubuntu 26.04 のイメージが出ていないので
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-26.04
             arch: x86_64
-          # Ubuntu 26.04 のイメージが出ていないので
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-26.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-24.04
             arch: x86_64
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-24.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: ubuntu-22.04
             arch: x86_64
-          - runs-on: ubuntu-24.04-arm
+          - runs-on: ubuntu-26.04-arm
             os: ubuntu-22.04
             arch: arm64v8
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-10.2
             arch: x86_64
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-9.8
             arch: x86_64
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04
             os: rhel-8.10
             arch: x86_64
     runs-on: ${{ matrix.platform.runs-on }}
