@@ -13,9 +13,10 @@
   - 9
   - 8
 
-## AWS-LC パッチ
+## AWS-LC
 
-- [AWS-LC](https://github.com/aws/aws-lc) を利用した Erlang/OTP パッケージを提供しています
+- Erlang/OTP は [AWS-LC](https://github.com/aws/aws-lc) を利用してビルドしています
+- OpenSSL 版は 29.0.x までで、29.1 以降は AWS-LC のみを提供しています
 - ML-KEM / ML-DSA に対応した耐量子暗号 (PQC) パッケージは `-aws-lc-pqc-` 付きのタグで提供しています
 
 ## 管理ポリシー

@@ -3,10 +3,6 @@ name: Build & Push Erlang/OTP Docker Images
 on:
   workflow_dispatch:
     inputs:
-      build_openssl:
-        description: Build OpenSSL images
-        type: boolean
-        default: true
       build_awslc:
         description: Build AWS-LC images
         type: boolean
@@ -20,72 +16,6 @@ env:
   OTP_VERSION: "29.1.3"
 
 jobs:
-  build_push_openssl:
-    name: OpenSSL Build
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_openssl }}
-    strategy:
-      fail-fast: false
-      matrix:
-        platform:
-          - runs-on: ubuntu-26.04
-            os: ubuntu-26.04
-            arch: x86_64
-          - runs-on: ubuntu-26.04-arm
-            os: ubuntu-26.04
-            arch: arm64v8
-          - runs-on: ubuntu-26.04
-            os: ubuntu-24.04
-            arch: x86_64
-          - runs-on: ubuntu-26.04-arm
-            os: ubuntu-24.04
-            arch: arm64v8
-          - runs-on: ubuntu-26.04
-            os: ubuntu-22.04
-            arch: x86_64
-          - runs-on: ubuntu-26.04-arm
-            os: ubuntu-22.04
-            arch: arm64v8
-          - runs-on: ubuntu-26.04
-            os: rhel-10.2
-            arch: x86_64
-          - runs-on: ubuntu-26.04
-            os: rhel-9.8
-            arch: x86_64
-          - runs-on: ubuntu-26.04
-            os: rhel-8.10
-            arch: x86_64
-    runs-on: ${{ matrix.platform.runs-on }}
-    env:
-      OPENSSL_VERSION: "3.5.7"
-    steps:
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Check if image exists
-        id: check
-        run: |
-          IMAGE_TAG="${{ env.REGISTRY }}/shiguredo/erlang:otp-${{ env.OTP_VERSION }}-openssl-${{ env.OPENSSL_VERSION }}-${{ matrix.platform.os }}-${{ matrix.platform.arch }}"
-          if docker manifest inspect "$IMAGE_TAG" > /dev/null 2>&1; then
-            echo "Image already exists: $IMAGE_TAG"
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "Image does not exist: $IMAGE_TAG"
-            echo "exists=false" >> $GITHUB_OUTPUT
-          fi
-      - name: Setup Buildx
-        if: steps.check.outputs.exists == 'false'
-        uses: docker/setup-buildx-action@v4
-      - name: Checkout
-        if: steps.check.outputs.exists == 'false'
-        uses: actions/checkout@v6
-      - name: Erlang/OTP Dockerfile Build ${{ matrix.platform.os }}-${{ matrix.platform.arch }}
-        if: steps.check.outputs.exists == 'false'
-        run: make ${{ matrix.platform.os }}-${{ matrix.platform.arch }}
-        working-directory: ./erlang/${{ env.OTP_VERSION }}-openssl-${{ env.OPENSSL_VERSION }}
-
   build_push_awslc:
     name: ${{ matrix.variant }} ${{ matrix.awslc }}
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_awslc }}
