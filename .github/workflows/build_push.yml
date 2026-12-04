@@ -2,11 +2,6 @@ name: Build & Push Erlang/OTP Docker Images
 
 on:
   workflow_dispatch:
-    inputs:
-      build_awslc:
-        description: Build AWS-LC images
-        type: boolean
-        default: true
   push:
     tags:
       - "*"
@@ -18,7 +13,6 @@ env:
 jobs:
   build_push_awslc:
     name: ${{ matrix.variant }} ${{ matrix.awslc }}
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_awslc }}
     strategy:
       fail-fast: false
       matrix:
