@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        awslc: ["v5.16.0", "v5.17.0"]
+        awslc: ["v5.16.0", "v5.17.0", "v5.18.0"]
         variant: ["aws-lc", "aws-lc-pqc"]
         platform:
           - runs-on: ubuntu-26.04
